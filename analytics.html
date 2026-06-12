@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Support Hub | Analytics Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Additional styles to ensure analytics page works */
+        .analytics-container {
+            padding: 1rem 0;
+        }
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .chart-card {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+        .chart-card h3 {
+            margin-bottom: 1rem;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+        canvas {
+            max-height: 300px;
+            width: 100% !important;
+        }
+        @media (max-width: 768px) {
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ai-bg-gradient"></div>
+    <div class="particles-container"></div>
+
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-robot"></i>
+                <span>AI<span class="highlight">Support</span></span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="tickets.html" class="nav-item">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>Tickets</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>AI Chat</span>
+                </a>
+                <a href="knowledge.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge Base</span>
+                </a>
+                <a href="analytics.html" class="nav-item active">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="ai-status">
+                    <i class="fas fa-circle"></i>
+                    <span>AI Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2><i class="fas fa-chart-line"></i> Support Analytics Dashboard</h2>
+                <div class="date-range">
+                    <button class="date-btn active" data-range="week">Last 7 Days</button>
+                    <button class="date-btn" data-range="month">Last 30 Days</button>
+                    <button class="date-btn" data-range="year">This Year</button>
+                </div>
+            </header>
+
+            <div class="analytics-container">
+                <!-- Summary Stats -->
+                <div class="stats-grid" style="margin-bottom: 2rem;">
+                    <div class="stat-card glass">
+                        <div class="stat-icon"><i class="fas fa-ticket-alt"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Tickets</h3>
+                            <div class="stat-value" id="totalTickets">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon"><i class="fas fa-robot"></i></div>
+                        <div class="stat-info">
+                            <h3>AI Resolution Rate</h3>
+                            <div class="stat-value" id="aiRate">0<span class="small">%</span></div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3>Avg Response Time</h3>
+                            <div class="stat-value" id="avgResponse">0<span class="small">min</span></div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                        <div class="stat-info">
+                            <h3>CSAT Score</h3>
+                            <div class="stat-value" id="csatScore">0<span class="small">%</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-grid">
+                    <div class="chart-card glass">
+                        <h3><i class="fas fa-chart-line"></i> Ticket Volume Trends</h3>
+                        <canvas id="ticketTrendChart"></canvas>
+                    </div>
+                    <div class="chart-card glass">
+                        <h3><i class="fas fa-chart-pie"></i> AI Resolution Rate</h3>
+                        <canvas id="aiResolutionChart"></canvas>
+                    </div>
+                    <div class="chart-card glass">
+                        <h3><i class="fas fa-chart-bar"></i> Response Time Trends</h3>
+                        <canvas id="responseTimeChart"></canvas>
+                    </div>
+                    <div class="chart-card glass">
+                        <h3><i class="fas fa-chart-pie"></i> Ticket Categories</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        // Wait for everything to load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Analytics page loaded');
+            
+            // Sample data for charts
+            const ticketData = {
+                week: [23, 28, 35, 42, 38, 45, 52],
+                month: [120, 135, 148, 162],
+                year: [1450, 1620, 1780, 1950, 2100, 2280]
+            };
+            
+            const responseData = {
+                week: [3.2, 2.9, 2.7, 2.4, 2.2, 2.1, 1.9],
+                month: [3.5, 3.1, 2.8, 2.4],
+                year: [4.2, 3.8, 3.5, 3.2, 2.9, 2.6]
+            };
+            
+            let currentPeriod = 'week';
+            
+            // Update stats
+            document.getElementById('totalTickets').innerHTML = '1,247';
+            document.getElementById('aiRate').innerHTML = '68<span class="small">%</span>';
+            document.getElementById('avgResponse').innerHTML = '2.4<span class="small">min</span>';
+            document.getElementById('csatScore').innerHTML = '94<span class="small">%</span>';
+            
+            // Chart 1: Ticket Trend
+            const ctx1 = document.getElementById('ticketTrendChart').getContext('2d');
+            let ticketChart = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Tickets Created',
+                        data: ticketData.week,
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Resolved by AI',
+                        data: [18, 22, 28, 34, 30, 36, 42],
+                        borderColor: '#06b6d4',
+                        backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+            
+            // Chart 2: AI Resolution Rate
+            const ctx2 = document.getElementById('aiResolutionChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Resolved by AI (68%)', 'Escalated to Human (32%)'],
+                    datasets: [{
+                        data: [68, 32],
+                        backgroundColor: ['#4f46e5', '#f59e0b'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+            
+            // Chart 3: Response Time
+            const ctx3 = document.getElementById('responseTimeChart').getContext('2d');
+            let responseChart = new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Response Time (minutes)',
+                        data: responseData.week,
+                        backgroundColor: '#4f46e5',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#ffffff' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Minutes',
+                                color: '#a0aec0'
+                            },
+                            ticks: { color: '#a0aec0' }
+                        },
+                        x: {
+                            ticks: { color: '#a0aec0' }
+                        }
+                    }
+                }
+            });
+            
+            // Chart 4: Categories
+            const ctx4 = document.getElementById('categoryChart').getContext('2d');
+            new Chart(ctx4, {
+                type: 'pie',
+                data: {
+                    labels: ['Account Issues', 'Billing', 'Technical', 'Feature Request', 'Other'],
+                    datasets: [{
+                        data: [35, 28, 22, 10, 5],
+                        backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ef4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+            
+            // Date filter buttons
+            const dateBtns = document.querySelectorAll('.date-btn');
+            dateBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    dateBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentPeriod = this.dataset.range;
+                    
+                    if (currentPeriod === 'week') {
+                        ticketChart.data.datasets[0].data = ticketData.week;
+                        responseChart.data.datasets[0].data = responseData.week;
+                        ticketChart.data.labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                        responseChart.data.labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                    } else if (currentPeriod === 'month') {
+                        ticketChart.data.datasets[0].data = ticketData.month;
+                        responseChart.data.datasets[0].data = responseData.month;
+                        ticketChart.data.labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+                        responseChart.data.labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+                    } else {
+                        ticketChart.data.datasets[0].data = ticketData.year;
+                        responseChart.data.datasets[0].data = responseData.year;
+                        ticketChart.data.labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+                        responseChart.data.labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+                    }
+                    ticketChart.update();
+                    responseChart.update();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
