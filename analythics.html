@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Support Hub | Analytics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ai-bg-gradient"></div>
+    <div class="particles-container"></div>
+
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-robot"></i>
+                <span>AI<span class="highlight">Support</span></span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="tickets.html" class="nav-item">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>Tickets</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>AI Chat</span>
+                </a>
+                <a href="knowledge.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge Base</span>
+                </a>
+                <a href="analytics.html" class="nav-item active">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="ai-status">
+                    <i class="fas fa-circle"></i>
+                    <span>AI Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2><i class="fas fa-chart-line"></i> Support Analytics</h2>
+                <div class="date-range">
+                    <button class="date-btn active" data-range="week">Week</button>
+                    <button class="date-btn" data-range="month">Month</button>
+                    <button class="date-btn" data-range="year">Year</button>
+                </div>
+            </header>
+
+            <div class="analytics-container">
+                <div class="chart-grid">
+                    <div class="chart-card glass">
+                        <h3>Ticket Volume Trends</h3>
+                        <canvas id="ticketTrendChart" width="600" height="300"></canvas>
+                    </div>
+                    <div class="chart-card glass">
+                        <h3>AI Resolution Rate</h3>
+                        <canvas id="aiResolutionChart" width="600" height="300"></canvas>
+                    </div>
+                    <div class="chart-card glass">
+                        <h3>Response Time (minutes)</h3>
+                        <canvas id="responseTimeChart" width="600" height="300"></canvas>
+                    </div>
+                    <div class="chart-card glass">
+                        <h3>Top Ticket Categories</h3>
+                        <canvas id="categoryChart" width="600" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

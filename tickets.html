@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Support Hub | Tickets</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ai-bg-gradient"></div>
+    <div class="particles-container"></div>
+
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-robot"></i>
+                <span>AI<span class="highlight">Support</span></span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="tickets.html" class="nav-item active">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>Tickets</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>AI Chat</span>
+                </a>
+                <a href="knowledge.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge Base</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="ai-status">
+                    <i class="fas fa-circle"></i>
+                    <span>AI Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="ticketSearch" placeholder="Search tickets...">
+                </div>
+                <button class="btn-primary" id="newTicketBtn">
+                    <i class="fas fa-plus"></i> New Ticket
+                </button>
+            </header>
+
+            <div class="tickets-container">
+                <div class="ticket-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="open">Open</button>
+                    <button class="filter-btn" data-filter="in-progress">In Progress</button>
+                    <button class="filter-btn" data-filter="resolved">Resolved</button>
+                </div>
+
+                <div class="tickets-list glass" id="ticketsList"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Ticket Modal -->
+    <div id="ticketModal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3>Create New Ticket</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="ticketForm">
+                <input type="text" id="ticketTitle" placeholder="Ticket Title" required>
+                <select id="ticketPriority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+                <textarea id="ticketDesc" rows="5" placeholder="Describe your issue..." required></textarea>
+                <button type="submit" class="btn-primary">Create Ticket</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
